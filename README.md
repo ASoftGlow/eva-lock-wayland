@@ -1,8 +1,8 @@
 # Eva clock
 
-This project is basically intended to be a wayland clone of another evangelion clock screensaver (github.com/Wandmalfarbe/evangelion-clock-screensaver/blob/master/icon.svg) 
+This project is basically intended to be a wayland clone of another evangelion clock screensaver ([github.com/Wandmalfarbe/evangelion-clock-screensaver](https://github.com/Wandmalfarbe/evangelion-clock-screensaver)) 
 
-![image](https://github.com/user-attachments/assets/9bda6cf1-2e50-4230-9993-3b74e823b0f3)
+![image](https://github.com/user-attachments/assets/025b5c7e-9344-4927-8728-952824c22a19)
 
 
 ## Installation
