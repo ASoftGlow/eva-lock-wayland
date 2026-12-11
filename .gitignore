@@ -3,4 +3,6 @@
 .ropeproject
 .clangd
 .gmon.out 
+gmon.out
 deprecated-code
+build
