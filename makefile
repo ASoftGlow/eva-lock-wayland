@@ -15,10 +15,10 @@ CFLAGS=	-lwayland-client \
 		-I/usr/include/sysprof-6 \
 		-I/usr/include/xkbcommon \
 		-pthread \
-		-pg \
 		-I ./include \
 		-lm \
-		-lpam
+		-lpam \
+		-DPROJECT_DIRECTORY="\"$(dir $(realpath $(lastword $(MAKEFILE_LIST))))\""
 
 # Finds all include files to be use din the project
 include_files=$(wildcard ./include/* ./include/*/* ./src/*)
@@ -31,11 +31,11 @@ src_files_test = $(wildcard ./test/*.c)
 
 build/main: $(dep_files)
 	@echo "Making main c file"
-	gcc -o build/main -g $(src_files) $(CFLAGS)
+	gcc -o build/main -g -pg $(src_files) $(CFLAGS)
 
 build/prod: $(dep_files)
 	@echo "Making optimized main c file" 
-	gcc -o build/main_prod -g $(src_files) $(CFLAGS) -O3 
+	gcc -o build/main_prod $(src_files) $(CFLAGS) -O3 -DNDEBUG
 	
 build/test: $(dep_files) $(src_files_test)
 	@echo "Making test binary"

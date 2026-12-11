@@ -13,7 +13,7 @@
 #include "../include/graphics/entity.h"
 
 void render_clock(font* timer_font, struct camera global_camera, float countdown_secs){
-    float x = -0.55f, y = -0.65f;
+    float x = -0.5f, y = -0.65f;
     char* out_main = malloc(20 * sizeof(char));
     char* out_seconds = malloc(20 * sizeof(char));
 
@@ -34,16 +34,17 @@ void render_clock(font* timer_font, struct camera global_camera, float countdown
             free(out_seconds);
             return;
         }
-        sprintf(out_main, "%01d:%02d", tm->tm_hour % 10, tm->tm_min);
-        sprintf(out_seconds, ":%02d", (int)tm->tm_sec);
+        sprintf(out_main, "%02d:%02d", tm->tm_hour, tm->tm_min);
+        sprintf(out_seconds, "%02d", (int)tm->tm_sec);
     }
 
     float temp_scale   = timer_font->scale_y;
     float temp_scale_x = timer_font->scale_x;
-    render_font(timer_font, out_main, x, y, 0.0008*0.9, CLOCK_TEXT_COLOR, global_camera);
+    render_font(timer_font, out_main, x, y, 0.0008*0.9, 0.0008*0.9, CLOCK_TEXT_COLOR, global_camera);
     timer_font->scale_y *= 1.5;
     timer_font->scale_x *= 1.05;
-    render_font(timer_font, out_seconds, x + 1.27, y, 0.0004*0.9, CLOCK_TEXT_COLOR, global_camera);
+    render_font(timer_font, ":", x + 1.72, y, 0.0004*0.9, 0.00024*0.9, CLOCK_TEXT_COLOR, global_camera);
+    render_font(timer_font, out_seconds, x + 1.85, y, 0.0004*0.9, 0.00024*0.9, CLOCK_TEXT_COLOR, global_camera);
     timer_font->scale_y = temp_scale;
     timer_font->scale_x = temp_scale_x;
     free(out_main);
@@ -78,22 +79,23 @@ float* generate_gradient(int color_count, float (*arr)[3], int* length){
         memcpy(rarr[triangle_index++], temp_arr6, sizeof(temp_arr1));
     }
 
+#ifndef NDEBUG
     float* flat = (float*)rarr;
     for (int i = 0; i < *length; i++) {
         fprintf(stderr, "%f ", flat[i]);
         if (i % 6 == 5) fprintf(stderr, "\n");
     }
-
+#endif
 
     return (float*)rarr;
 }
 
-void draw_line(struct entity* quad, float line_x, float line_y, float width, float height){
+void draw_line(struct entity* quad, float line_x, float line_y, float width, float height, float offset){
     // now we draw the line
     glm_mat4_identity(quad->model);
     glm_scale(quad->model, (vec3){width, height, 1.0f});
     // glm_translate(quad->model, (vec3){line_x + width/2, line_y + height/2, 0.0f});
-    glm_translate(quad->model, (vec3){line_x/width + 0.5, line_y/height + 0.5, 0.0f});
+    glm_translate(quad->model, (vec3){line_x/width + 0.5, line_y/height + 0.5, offset});
     quad->render(quad);
 }
 
@@ -120,12 +122,12 @@ void draw_slant(struct entity* quad, float line_x, float line_y, float height, f
     quad->render(quad);
 }
 
-void draw_box(struct entity* quad, float box_x, float box_y, float width, float height, float thickness){
-    draw_line(quad, box_x, box_y, width + 2 * thickness, thickness);
+void draw_box(struct entity* quad, float box_x, float box_y, float width, float height, float thickness, float offset){
+    draw_line(quad, box_x, box_y, width + 2 * thickness, thickness, offset);
 
-    draw_line(quad, box_x, box_y + height + thickness, width + 2 * thickness, thickness);
+    draw_line(quad, box_x, box_y + height + thickness, width + 2 * thickness, thickness, offset);
 
-    draw_line(quad, box_x, box_y, thickness, height + 2 * thickness);
+    draw_line(quad, box_x, box_y, thickness, height + 2 * thickness, offset);
 
-    draw_line(quad, box_x + width + thickness, box_y, thickness, height + 2 * thickness);
+    draw_line(quad, box_x + width + thickness, box_y, thickness, height + 2 * thickness, offset);
 }

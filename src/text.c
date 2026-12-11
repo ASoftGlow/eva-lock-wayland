@@ -208,7 +208,7 @@ void init_font(font* font, struct shader* f_shader, char* font_otf, char* goal_s
     log_debug("Done generating font for %s", font_otf);
 }
 
-void render_font(font* font, char* source, float x, float y, float scale, vec3 color, struct camera global_camera){
+void render_font(font* font, char* source, float x, float y, float scale_x, float scale_y, vec3 color, struct camera global_camera){
     font->font_shader->use(font->font_shader);
     // This assumes that the color in each text shader has the uniform name "text_color"
     glUniform3f(glGetUniformLocation(font->font_shader->ID, "text_color"), color[0], color[1], color[2]);
@@ -229,11 +229,11 @@ void render_font(font* font, char* source, float x, float y, float scale, vec3 c
     for(size_t i = 0; i < length; i++){
         struct character ch;
         if (table_get(font->characters, codepoints[i], &ch)){
-            float xpos = x + ch.bearing[0] * font->scale_x * scale;
-            float ypos = y - (ch.size[1] - ch.bearing[1]) * font->scale_y * scale;
+            float xpos = x + ch.bearing[0] * font->scale_x * scale_x;
+            float ypos = y - (ch.size[1] - ch.bearing[1]) * font->scale_y * scale_y;
 
-            float w = ch.size[0] * font->scale_x * scale;
-            float h = ch.size[1] * font->scale_y * scale;
+            float w = ch.size[0] * font->scale_x * scale_x;
+            float h = ch.size[1] * font->scale_y * scale_y;
 
             // log_debug("CHARACTER %c X POS %f, Y POS %f", codepoints[i], xpos, ypos);
             // log_debug("                 W %f,     H %f", w, h);
@@ -253,7 +253,7 @@ void render_font(font* font, char* source, float x, float y, float scale, vec3 c
             glBindBuffer(GL_ARRAY_BUFFER, 0);
             glDrawArrays(GL_TRIANGLES, 0, 6);
 
-            x += (ch.advance >> 6) * font->scale_x * scale;
+            x += (ch.advance >> 6) * font->scale_x * scale_x;
         }
     }
 

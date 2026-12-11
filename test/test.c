@@ -14,7 +14,7 @@ int main(){
     log_debug("%s", teststring);
     teststring = get_shader_path("final.fs");
     log_debug("%s", teststring);
-    teststring = get_texture_path("clock_4.png");
+    teststring = get_texture_path("clock_5.png");
     log_debug("%s", teststring);
     teststring = get_font_path("matias.otf");
     log_debug("%s", teststring);

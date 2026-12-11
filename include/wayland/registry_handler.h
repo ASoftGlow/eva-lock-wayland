@@ -20,7 +20,7 @@
 static void registry_handle_global(void *data, struct wl_registry *registry, uint32_t name, const char *interface, uint32_t version){
     struct client_state *state = data;
 
-    printf("Interface: %s, version %d, name %d\n", interface, version, name);
+    log_debug("Interface: %s, version %d, name %d\n", interface, version, name);
 
     if (strcmp(interface, wl_shm_interface.name) == 0){
         state->wl_shm = wl_registry_bind(registry, name, &wl_shm_interface, 2);

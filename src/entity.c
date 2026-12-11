@@ -111,7 +111,7 @@ void init_entity(struct entity *entity, struct camera *camera, struct shader *sh
         exit(1); 
     }
 
-    log_error("[%s] floats=%d fpv=%d verts=%d\n",
+    log_debug("[%s] floats=%d fpv=%d verts=%d",
            (entity->type==VERTICES_COLOR?"gradient":"panel"),
            data_size / sizeof(float),
            floats_per_vertex(new_type),

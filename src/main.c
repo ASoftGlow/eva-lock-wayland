@@ -52,8 +52,6 @@ static void handle_signal(int sig) {
 }
 
 void wayland_init(struct client_state *state){
-    state->width = 1920;
-    state->height = 1080;
     state->wl_display = wl_display_connect(NULL);
     state->wl_registry = wl_display_get_registry(state->wl_display);
 
@@ -94,11 +92,17 @@ int main(int argc, char *argv[])
     state.state = NORMAL;
     state.xkb_context = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
     state.locked = 0;
+    state.width = SRC_WIDTH;
+    state.height = SRC_HEIGHT;
 
     // Parse CLI arguments
     state.mode = MODE_CLOCK;
     for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--lock") == 0)        state.mode |= MODE_LOCK;
+    if (strcmp(argv[i], "--help") == 0) {
+        puts("Flags: lock, intense, stationary");
+        return 0;
+    }
+        if (strcmp(argv[i], "--lock") == 0)       state.mode |= MODE_LOCK;
         if (strcmp(argv[i], "--intense") == 0)    state.mode |= MODE_INTENSE;
         if (strcmp(argv[i], "--stationary") == 0) state.mode |= MODE_STATIONARY;
     }
@@ -107,7 +111,7 @@ int main(int argc, char *argv[])
     wayland_init(&state);
     if (state.closed) return 1;
 
-    create_window_egl(&state, 1920, 1080);
+    create_window_egl(&state, SRC_WIDTH, SRC_HEIGHT);
 
     if (!gladLoadGLLoader((GLADloadproc)eglGetProcAddress)) {
         fprintf(stderr, "Failed to initialize GLAD\n");

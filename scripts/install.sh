@@ -142,7 +142,8 @@ install_dependencies() {
                 libxkbcommon-devel \
                 freetype-devel \
                 mesa-libEGL-devel \
-                mesa-libGLES-devel
+                mesa-libGLES-devel \
+                pam-devel
             ;;
         "arch"|"manjaro")
             print_status "Installing dependencies using pacman..."
@@ -191,22 +192,6 @@ build_project() {
     # Update PROJECT_DIRECTORY in globals.h to current directory
     print_status "Updating PROJECT_DIRECTORY in globals.h..."
     current_dir=$(pwd)
-    
-    if [ -f "include/globals.h" ]; then
-        # Create a backup of the original file
-        cp include/globals.h include/globals.h.backup
-        
-        # Update the PROJECT_DIRECTORY define
-        sed -i "s|#define PROJECT_DIRECTORY.*|#define PROJECT_DIRECTORY \"$current_dir\"|" include/globals.h
-        
-        if [ $? -eq 0 ]; then
-            print_success "Updated PROJECT_DIRECTORY to: $current_dir"
-        else
-            print_warning "Failed to update PROJECT_DIRECTORY, continuing with build..."
-        fi
-    else
-        print_warning "include/globals.h not found, skipping PROJECT_DIRECTORY update"
-    fi
     
     # Use make build system
     print_status "Using make build system..."

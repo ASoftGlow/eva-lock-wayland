@@ -33,7 +33,7 @@ void print_table(table* table){
     // This code just prints the table
     log_debug("Printing table ...\n");
     for (int i = 0; i < table->capacity; i++){
-        fprintf(stderr, "[ID %d]", table->entries[i].value.TextureID);
+        log_debug("[ID %d]", table->entries[i].value.TextureID);
     }
     log_debug("end of table");
     return;

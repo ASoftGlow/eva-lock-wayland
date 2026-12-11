@@ -12,6 +12,7 @@
 #include <client_state.h>
 #include <string.h>
 #include <pam_auth.h>
+#include "logger.h"
 
 static void wl_keyboard_keymap(void *data, struct wl_keyboard *wl_keyboard, uint32_t format, int32_t fd, uint32_t size){
     struct client_state *client_state = data;
@@ -34,15 +35,15 @@ static void wl_keyboard_keymap(void *data, struct wl_keyboard *wl_keyboard, uint
 
 static void wl_keyboard_enter(void *data, struct wl_keyboard *wl_keyboard, uint32_t serial, struct wl_surface *surface, struct wl_array *keys){
     struct client_state *client_state = data;
-    fprintf(stderr, "keyboadr enter; keys pressed are:\n");
+    log_debug("keyboadr enter; keys pressed are:\n");
     uint32_t *key;
     wl_array_for_each(key,keys){
         char buf[128];
         xkb_keysym_t sym = xkb_state_key_get_one_sym(client_state->xkb_state, *key + 8);
         xkb_keysym_get_name(sym, buf, sizeof(buf));
-        fprintf(stderr, "sym: %-12s (%d),", buf, sym);
+        log_debug("sym: %-12s (%d),", buf, sym);
         xkb_state_key_get_utf8(client_state->xkb_state, *key + 8, buf, sizeof(buf));
-        fprintf(stderr, "utf8: '%s'\n", buf);
+        log_debug("utf8: '%s'\n", buf);
     }
 }
 
@@ -100,7 +101,7 @@ static void wl_keyboard_key(void *data, struct wl_keyboard *wl_keyboard, uint32_
 }
 
 static void wl_keyboard_leave(void *data, struct wl_keyboard *wl_keyboard, uint32_t serial, struct wl_surface *surface){
-    fprintf(stderr, "keyboard leave!\n");
+    log_debug("keyboard leave!\n");
 }
 
 static void wl_keyboard_modifiers(void *data, struct wl_keyboard *wl_keyboard,

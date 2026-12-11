@@ -39,7 +39,9 @@ static void log_info(const char *format, ...) {
 static void log_debug(const char *format, ...) {
     va_list args;
     va_start(args, format);
+#ifndef NDEBUG
     _log_print("DEBUG", LOG_COLOR_CYAN, format, args);
+#endif
     va_end(args);
 }
 

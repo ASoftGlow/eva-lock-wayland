@@ -69,7 +69,6 @@ void init_shader(struct shader* shader, const char* vertex_path, const char* fra
     char* vertex_path_full = get_shader_path(vertex_path); 
     char* fragment_path_full = get_shader_path(fragment_path); 
 
-    ifd
     log_debug("FILE PATHS IN FULL\n %s \n %s\n", vertex_path_full, fragment_path_full);
 
     unsigned int vertex, fragment;
@@ -122,17 +121,15 @@ unsigned int compile(const char* path){
     glGetShaderiv(shader_id, GL_COMPILE_STATUS, &success);
     if (!success){
         char log[10000];
-		GLsizei len;
-		glGetShaderInfoLog(shader_id, 10000, &len, log);
-		log_error("Error: compiling %s %s: %*s\n",
-			shader_type == GL_VERTEX_SHADER ? "vertex" : "fragment", path,
-			len, log);
-		exit(1);
+        GLsizei len;
+        glGetShaderInfoLog(shader_id, 10000, &len, log);
+        log_error("Error: compiling %s %s: %*s\n",
+            shader_type == GL_VERTEX_SHADER ? "vertex" : "fragment", path,
+            len, log);
+        exit(1);
     }
 
-    ifd {
-        log_debug("SUCCESSFULLY COMPILED %s NOW HAS ID: %d\n", path, shader_id);
-    }
+    log_debug("SUCCESSFULLY COMPILED %s NOW HAS ID: %d\n", path, shader_id);
 
     return shader_id;
 }

@@ -14,7 +14,7 @@ typedef struct {
 
 uint32_t* utf8_to_codepoints(const char *s, size_t *out_len);
 
-void render_font(font* font, char* source, float x, float y, float scale, vec3 color, struct camera global_camera);
+void render_font(font* font, char* source, float x, float y, float scale_x, float scale_y, vec3 color, struct camera global_camera);
 
 void init_font(font* font, struct shader* f_shader, char* font_otf, char* goal_source, int pixel_size, float scale_x, float scale_Y);
 

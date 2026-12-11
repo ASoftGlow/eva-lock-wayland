@@ -9,6 +9,7 @@
 #include <wayland-util.h>
 #include "../client_state.h"
 #include "pointer_struct.h"
+#include "logger.h"
 
 enum pointer_event_mask {
   POINTER_EVENT_ENTER = 1 << 0,
@@ -96,15 +97,15 @@ static void wl_pointer_axis_discrete(void *data, struct wl_pointer *wl_pointer,
 static void wl_pointer_frame(void *data, struct wl_pointer *wl_pointer) {
   struct client_state *client_state = data;
   struct pointer_event *event = &client_state->pointer_event;
-  fprintf(stderr, "pointer frame @ %d", event->time);
+  log_debug("pointer frame @ %d", event->time);
 
   if (event->event_mask & POINTER_EVENT_ENTER) {
-    fprintf(stderr, "entered %f %f", wl_fixed_to_double(event->surface_x),
+    log_debug("entered %f %f", wl_fixed_to_double(event->surface_x),
             wl_fixed_to_double(event->surface_y));
   }
 
   if (event->event_mask & POINTER_EVENT_LEAVE) {
-    fprintf(stderr, "pointer leave event");
+    log_debug("pointer leave event");
   }
 
   if (event->event_mask & POINTER_EVENT_MOTION) {
@@ -134,7 +135,7 @@ static void wl_pointer_frame(void *data, struct wl_pointer *wl_pointer) {
   if (event->event_mask & POINTER_EVENT_BUTTON) {
     char *state = event->state == WL_POINTER_BUTTON_STATE_RELEASED ? "released"
                                                                    : "pressed";
-    fprintf(stderr, "Button %d %s", event->button, state);
+    log_debug("Button %d %s", event->button, state);
   }
 
   uint32_t axis_events = POINTER_EVENT_AXIS | POINTER_EVENT_AXIS_SOURCE |
@@ -151,22 +152,22 @@ static void wl_pointer_frame(void *data, struct wl_pointer *wl_pointer) {
       if (!event->axes[i].valid) {
         continue;
       }
-      fprintf(stderr, "%s axis ", axis_name[i]);
+      log_debug("%s axis ", axis_name[i]);
       if (event->event_mask & POINTER_EVENT_AXIS) {
-        fprintf(stderr, "value %f ", wl_fixed_to_double(event->axes[i].value));
+        log_debug("value %f ", wl_fixed_to_double(event->axes[i].value));
       }
       if (event->event_mask & POINTER_EVENT_AXIS_DISCRETE) {
-        fprintf(stderr, "discrete %d ", event->axes[i].discrete);
+        log_debug("discrete %d ", event->axes[i].discrete);
       }
       if (event->event_mask & POINTER_EVENT_AXIS_SOURCE) {
-        fprintf(stderr, "via %s ", axis_source[event->axis_source]);
+        log_debug("via %s ", axis_source[event->axis_source]);
       }
       if (event->event_mask & POINTER_EVENT_AXIS_STOP) {
-        fprintf(stderr, "(stopped) ");
+        log_debug("(stopped) ");
       }
     }
   }
-  fprintf(stderr, "\n");
+  log_debug("\n");
   memset(event, 0, sizeof(*event)); // so cool
 }
 

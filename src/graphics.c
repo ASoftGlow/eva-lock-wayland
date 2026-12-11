@@ -67,9 +67,6 @@ struct shader texture_shader;
 struct shader texture_shader_bloom;
 
 // Main fonts used throughout
-font matisse;
-font timer;
-font helvetica;
 font helvetica_bloom;
 font clock_bloom;
 
@@ -220,51 +217,51 @@ void render(struct client_state *state){
 
     // "ACTIVE TIME REMAINING:" flashes independently
     if (state->state != ALARM || flash_activetime) {
-        render_font(&helvetica_bloom, active_time, x_top_left + 0.80, y_top_left-0.04, (0.005/4)*1.08, CLOCK_TEXT_COLOR, global_camera);
+        render_font(&helvetica_bloom, active_time, x_top_left + 0.80, y_top_left-0.04, (0.005/4)*1.08, (0.005/4)*1.08, CLOCK_TEXT_COLOR, global_camera);
     }
 
     // Japanese text flashes independently
     if (state->state != ALARM || flash_jptext) {
-        render_font(&matisse_bloom, top_left, x_top_left, y_top_left, (0.005/4)*1.08, CLOCK_TEXT_COLOR, global_camera);
-        render_font(&matisse_bloom, top_left_secondary, x_top_left, y_top_left - 0.16, (0.005/4)*1.08, CLOCK_TEXT_COLOR, global_camera);
+        render_font(&matisse_bloom, top_left, x_top_left, y_top_left, (0.005/4)*1.08, (0.005/4)*1.08, CLOCK_TEXT_COLOR, global_camera);
+        render_font(&matisse_bloom, top_left_secondary, x_top_left, y_top_left - 0.16, (0.005/4)*1.08, (0.005/4)*1.08, CLOCK_TEXT_COLOR, global_camera);
     }
     // test_entity_2.render(&test_entity_2); // maps to texture 0  -- no bloom
 
     // Internal and other 2 characters
     matisse_bloom.scale_x *= 1.10;
-    render_font(&matisse_bloom, "内部" , stripe_x - 0.6, stripe_y - 0.06, 0.005/2.1, CLOCK_TEXT_COLOR, global_camera);
+    render_font(&matisse_bloom, "内部" , stripe_x - 0.6, stripe_y - 0.06, 0.005/2.1, 0.005/2.1, CLOCK_TEXT_COLOR, global_camera);
     matisse_bloom.scale_x /= 1.10;
-    render_font(&helvetica_bloom, "INTERNAL" , stripe_x - 0.6, stripe_y - 0.17, 0.005/2.5, CLOCK_TEXT_COLOR, global_camera);
+    render_font(&helvetica_bloom, "INTERNAL" , stripe_x - 0.6, stripe_y - 0.17, 0.005/2.5, 0.005/2.5, CLOCK_TEXT_COLOR, global_camera);
 
     // Main energy supply system font is rendered here
-    render_font(&matisse_bloom, "主電源供給システム" , stripe_x - 0.6, stripe_y - 0.34, 0.005/5, CLOCK_TEXT_COLOR, global_camera);
+    render_font(&matisse_bloom, "主電源供給システム" , stripe_x - 0.6, stripe_y - 0.34, 0.005/5, 0.005/5, CLOCK_TEXT_COLOR, global_camera);
     helvetica_bloom.scale_x *= 0.80;
-    render_font(&helvetica_bloom, "MAINENERGY SUPPLY SYSTEM" , stripe_x - 0.6, stripe_y - 0.4, 0.005/4.5, CLOCK_TEXT_COLOR, global_camera);
+    render_font(&helvetica_bloom, "MAINENERGY SUPPLY SYSTEM" , stripe_x - 0.6, stripe_y - 0.4, 0.005/4.5, 0.005/4.5, CLOCK_TEXT_COLOR, global_camera);
     helvetica_bloom.scale_x /= 0.80;
 
     // Code for the main border
     float b_w = 0.01; float b_h = 0.02;
     float bl_x = -0.56f, bl_y = -0.7f;
     float line_w = 0.02f;
-    draw_line(&main_border, bl_x, bl_y, 2.52f, line_w);
-    draw_line(&blue_box, bl_x - 0.04, bl_y + 0.03, b_w, b_h);
-    draw_line(&blue_box, bl_x - 0.20, bl_y + 0.03, b_w, b_h);
-    draw_line(&blue_box, bl_x - 0.04, bl_y + 0.85, b_w, b_h);
-    draw_line(&blue_box, bl_x - 0.20, bl_y + 0.85, b_w, b_h);
+    draw_line(&main_border, bl_x, bl_y, 2.52f, line_w, 0.0);
+    draw_line(&blue_box, bl_x - 0.04, bl_y + 0.03, b_w, b_h, 0.0);
+    draw_line(&blue_box, bl_x - 0.20, bl_y + 0.03, b_w, b_h, 0.0);
+    draw_line(&blue_box, bl_x - 0.04, bl_y + 0.85, b_w, b_h, 0.0);
+    draw_line(&blue_box, bl_x - 0.20, bl_y + 0.85, b_w, b_h, 0.0);
     float l_h = 0.9f;
-    draw_line(&main_border, bl_x, bl_y, line_w, l_h);
+    draw_line(&main_border, bl_x, bl_y, line_w, l_h, 0.0);
     float l_w = 0.22f;
-    draw_line(&main_border, bl_x - l_w, bl_y + l_h, l_w + line_w, line_w);
+    draw_line(&main_border, bl_x - l_w, bl_y + l_h, l_w + line_w, line_w, 0.0);
 
     float cur_x = bl_x - l_w;
     float cur_y = bl_y + l_h;
 
     float temp_h = 0.47;
-    draw_line(&main_border, cur_x, cur_y, line_w, temp_h);
+    draw_line(&main_border, cur_x, cur_y, line_w, temp_h, 0.0);
     cur_y += temp_h;
 
     temp_h = 0.77;
-    draw_line(&main_border, cur_x, cur_y, temp_h, line_w);
+    draw_line(&main_border, cur_x, cur_y, temp_h, line_w, 0.0);
     cur_x += temp_h;
 
     draw_slant(&slant, cur_x, cur_y, line_w, cur_x+0.06f*1.2, cur_y-0.11f*1.2);
@@ -276,32 +273,32 @@ void render(struct client_state *state){
     // colorable_slant.render(&colorable_slant);
 
     temp_h = 2.0;
-    draw_line(&main_border, cur_x, cur_y, 1.96 - cur_x, line_w);
+    draw_line(&main_border, cur_x, cur_y, 1.96 - cur_x, line_w, 0.0);
     cur_x = 1.96;
 
     temp_h = 1.24;
-    draw_line(&main_border, cur_x, cur_y - temp_h, line_w, temp_h+line_w);
+    draw_line(&main_border, cur_x, cur_y - temp_h, line_w, temp_h+line_w, 0.0);
 
     // Box code
     // INTERNAL + main power supply system boxes
-    draw_box(&main_border, 1.2, 0.1, 0.7, 0.4, line_w/2);
-    draw_box(&main_border, 1.2, 0.1 - 0.20 - line_w*2, 0.7, 0.20, line_w/2);
-    draw_line(&blue_box, 1.2 - 0.02, 0.1 - 0.00, b_w, b_h);
-    draw_line(&blue_box, 1.2 - 0.02 + 0.7 + 0.02 + 0.02, 0.1 - 0.00, b_w, b_h);
-    draw_line(&blue_box, 1.2 - 0.02, 0.1 - 0.00 + 0.4, b_w, b_h);
-    draw_line(&blue_box, 1.2 - 0.02 + 0.7 + 0.02 + 0.02, 0.1 - 0.00 + 0.4, b_w, b_h);
+    draw_box(&main_border, 1.2, 0.1, 0.7, 0.4, line_w/2, 0.0);
+    draw_box(&main_border, 1.2, 0.1 - 0.20 - line_w*2, 0.7, 0.20, line_w/2, 0.0);
+    draw_line(&blue_box, 1.2 - 0.02, 0.1 - 0.00, b_w, b_h, 0.0);
+    draw_line(&blue_box, 1.2 - 0.02 + 0.7 + 0.02 + 0.02, 0.1 - 0.00, b_w, b_h, 0.0);
+    draw_line(&blue_box, 1.2 - 0.02, 0.1 - 0.00 + 0.4, b_w, b_h, 0.0);
+    draw_line(&blue_box, 1.2 - 0.02 + 0.7 + 0.02 + 0.02, 0.1 - 0.00 + 0.4, b_w, b_h, 0.0);
    
     float gap_between_dots = 0.3; 
     for (float x = -2.0f; x <= 2.0f; x+=gap_between_dots){
-        draw_line(&blue_box, x, 1.12f, b_w, b_h);
-        draw_line(&blue_box, x + 0.03, 1.12f, b_w, b_h);
-        draw_line(&black_box, x + 0.03, 1.08f, b_w, b_h);
+        draw_line(&blue_box, x, 1.12f, b_w, b_h, 0.0);
+        draw_line(&blue_box, x + 0.03, 1.12f, b_w, b_h, 0.0);
+        draw_line(&black_box, x + 0.03, 1.08f, b_w, b_h, 0.0);
     }
     
     
     for (float y = -1.0f; y <= 1.0f; y+=gap_between_dots){
-        draw_line(&blue_box, -2.1f, y, b_w, b_h);
-        draw_line(&black_box, -1.96f, y, b_w, b_h);
+        draw_line(&blue_box, -2.1f, y, b_w, b_h, 0.0);
+        draw_line(&black_box, -1.96f, y, b_w, b_h, 0.0);
     }
     
 
@@ -318,52 +315,53 @@ void render(struct client_state *state){
     if (state->state == ALARM) {
         // Intense mode: all 4 boxes outlined + black fill, only STOP gets red fill + label
         float bx = box_x;
-        draw_box(&main_border, bx, box_y, box_stop, box_height, line_w/2);
-        draw_line(&black_box, bx, box_y, box_stop + line_w/2, box_height + line_w/2);
-        render_font(&helvetica_bloom, "STOP", bx + line_w, box_y + box_height - tx_height, font_scale, CLOCK_TEXT_COLOR, global_camera);
+        draw_box(&main_border, bx, box_y, box_stop, box_height, line_w/2, 0.0);
+        draw_line(&black_box, bx, box_y, box_stop + line_w/2, box_height + line_w/2, 0.0);
+        render_font(&helvetica_bloom, "STOP", bx + line_w, box_y + box_height - tx_height, font_scale, font_scale, CLOCK_TEXT_COLOR, global_camera);
         bx += box_stop + gap;
-        draw_box(&main_border, bx, box_y, box_slow, box_height, line_w/2);
-        draw_line(&black_box, bx, box_y, box_slow + line_w/2, box_height + line_w/2);
+        draw_box(&main_border, bx, box_y, box_slow, box_height, line_w/2, 0.0);
+        draw_line(&black_box, bx, box_y, box_slow + line_w/2, box_height + line_w/2, 0.0);
         bx += box_slow + gap;
-        draw_box(&main_border, bx, box_y, box_normal, box_height, line_w/2);
-        draw_line(&black_box, bx, box_y, box_normal + line_w/2, box_height + line_w/2);
+        draw_box(&main_border, bx, box_y, box_normal, box_height, line_w/2, 0.0);
+        draw_line(&black_box, bx, box_y, box_normal + line_w/2, box_height + line_w/2, 0.0);
         bx += box_normal + gap;
-        draw_box(&main_border, bx, box_y, box_racing, box_height, line_w/2);
-        draw_line(&black_box, bx, box_y, box_racing + line_w/2, box_height + line_w/2);
+        draw_box(&main_border, bx, box_y, box_racing, box_height, line_w/2, 0.0);
+        draw_line(&black_box, bx, box_y, box_racing + line_w/2, box_height + line_w/2, 0.0);
     } else {
         float box_positions[4];
         float box_widths[4] = {box_stop, box_slow, box_normal, box_racing};
 
         box_positions[0] = box_x;
-        draw_box(&main_border, box_x, box_y, box_stop, box_height, line_w/2);
+        draw_box(&main_border, box_x, box_y, box_stop, box_height, line_w/2, 0.001);
         // Draw indicator BEFORE black fill — depth test (GL_LESS) means first draw wins
+        // ^ doesn't work, offsetting instead
         if ((state->mode & MODE_LOCK) && state->indicator_visible) {
-            draw_line(&red_box, box_x, box_y, box_stop + line_w/2, box_height/2 + line_w/2);
+            draw_line(&red_box, box_x, box_y, box_stop + line_w/2, box_height/2 + line_w/2, 0.0005);
         }
-        draw_line(&black_box, box_x, box_y, box_stop + line_w/2, box_height + line_w/2);
-        render_font(&helvetica_bloom, "STOP", box_x + line_w, box_y + box_height - tx_height, font_scale, CLOCK_TEXT_COLOR, global_camera);
+        draw_line(&black_box, box_x, box_y, box_stop + line_w/2, box_height + line_w/2, 0.0);
+        render_font(&helvetica_bloom, "STOP", box_x + line_w, box_y + box_height - tx_height, font_scale, font_scale, CLOCK_TEXT_COLOR, global_camera);
         box_x += box_stop + gap;
 
         box_positions[1] = box_x;
-        draw_box(&main_border, box_x, box_y, box_slow, box_height, line_w/2);
-        draw_line(&black_box, box_x, box_y, box_slow + line_w/2, box_height + line_w/2);
-        render_font(&helvetica_bloom, "SLOW", box_x + line_w, box_y + box_height - tx_height, font_scale, CLOCK_TEXT_COLOR, global_camera);
+        draw_box(&main_border, box_x, box_y, box_slow, box_height, line_w/2, 0.001);
+        draw_line(&black_box, box_x, box_y, box_slow + line_w/2, box_height + line_w/2, 0.0);
+        render_font(&helvetica_bloom, "SLOW", box_x + line_w, box_y + box_height - tx_height, font_scale, font_scale, CLOCK_TEXT_COLOR, global_camera);
         box_x += box_slow + gap;
 
         box_positions[2] = box_x;
-        draw_box(&main_border, box_x, box_y, box_normal, box_height, line_w/2);
-        draw_line(&black_box, box_x, box_y, box_normal + line_w/2, box_height + line_w/2);
-        render_font(&helvetica_bloom, "NORMAL", box_x + line_w, box_y + box_height - tx_height, font_scale, CLOCK_TEXT_COLOR, global_camera);
+        draw_box(&main_border, box_x, box_y, box_normal, box_height, line_w/2, 0.001);
+        draw_line(&black_box, box_x, box_y, box_normal + line_w/2, box_height + line_w/2, 0.0);
+        render_font(&helvetica_bloom, "NORMAL", box_x + line_w, box_y + box_height - tx_height, font_scale, font_scale, CLOCK_TEXT_COLOR, global_camera);
         box_x += box_normal + gap;
 
         box_positions[3] = box_x;
-        draw_box(&main_border, box_x, box_y, box_racing, box_height, line_w/2);
+        draw_box(&main_border, box_x, box_y, box_racing, box_height, line_w/2, 0.001);
         // Red before black so it wins the depth test
         if (!(state->mode & MODE_LOCK)) {
-            draw_line(&red_box, box_x, box_y, box_racing + line_w/2, box_height/2 + line_w/2);
+            draw_line(&red_box, box_x, box_y, box_racing + line_w/2, box_height/2 + line_w/2, 0.0005);
         }
-        draw_line(&black_box, box_x, box_y, box_racing + line_w/2, box_height + line_w/2);
-        render_font(&helvetica_bloom, "RACING", box_x + line_w, box_y + box_height - tx_height, font_scale, CLOCK_TEXT_COLOR, global_camera);
+        draw_line(&black_box, box_x, box_y, box_racing + line_w/2, box_height + line_w/2, 0.0);
+        render_font(&helvetica_bloom, "RACING", box_x + line_w, box_y + box_height - tx_height, font_scale, font_scale, CLOCK_TEXT_COLOR, global_camera);
     }
 
     for(float i = -2.0f; i < 2.0f; i += 0.3333f){
@@ -429,15 +427,14 @@ void render(struct client_state *state){
 }
 
 void initgl(struct client_state *state){
+#ifndef NDEBUG
     enableGLDebug();
+#endif
     // REGULAR RENDERING CODE
     vec3 temp_position = {0.0f, 0.0f, 3.0f};
     init_camera(&global_camera, temp_position);
 
     char *goal = "活動限界まで内部主エネルギー供給システムやめるスロー正常レースあと";
-    init_font(&matisse, &text_shader, "matias.otf", goal, 48*2, 1.0f, 1.0f);
-    init_font(&timer, &text_shader, "Digital-Display.ttf", goal, 300, 1.0f, 2.0f);
-    init_font(&helvetica, &text_shader, "Helvetica.ttf", goal, 48*1.5, 1.0f, 1.0f);
 
     float colors_normal[][3]  = {{0.54, 0.06, 0.03}, {0.45f, 0.74f, 0.06f}, {0.03, 0.27, 0.06}};
     float colors_intense[][3] = {{0.72, 0.04, 0.02}, {0.55f, 0.12f, 0.04f}, {0.40, 0.06, 0.04}};
@@ -468,7 +465,6 @@ void initgl(struct client_state *state){
 
     init_entity_texture(&main_panel, &global_camera, &texture_shader_bloom, VERTICES_COLOR_TEXTURE, quad, sizeof(quad), GL_TRIANGLES, "clock_5.png");
     init_entity_texture(&red_stripe, &global_camera, &texture_shader_bloom, VERTICES_COLOR_TEXTURE, red_quad, sizeof(red_quad), GL_TRIANGLES, "stripe.png");
-    // init_entity_texture(&main_panel, &global_camera, &texture_shader, VERTICES_COLOR_TEXTURE, red_quad, sizeof(red_quad), GL_TRIANGLES, "awesomeface.png");
     init_entity(&main_gradient, &global_camera, &global_shader, VERTICES_COLOR, main_eva_gradient, length * sizeof(float), GL_TRIANGLES); // ran into issue where initializing size is based on if u have the pointer or not to it, or if i is static
     init_entity(&test_entity, &global_camera, &global_shader, VERTICES_COLOR, main_eva_gradient, length * sizeof(float), GL_TRIANGLES); // ran into issue where initializing size is based on if u have the pointer or not to it, or if i is static
     init_entity(&test_entity_2, &global_camera, &global_shader_bloom, VERTICES_COLOR, main_eva_gradient, length * sizeof(float), GL_TRIANGLES); // ran into issue where initializing size is based on if u have the pointer or not to it, or if i is static
